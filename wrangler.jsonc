@@ -5,6 +5,12 @@
   "upload_source_maps": true,
   "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [
+    {
+      "pattern": "hybrid.labsxz.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

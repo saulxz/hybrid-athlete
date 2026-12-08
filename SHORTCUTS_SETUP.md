@@ -7,6 +7,12 @@ Guía para conectar **Apple Salud/Fitness** con la API de Hybrid Athlete usando 
 
 > La API debe estar desplegada en **HTTPS**. Un iPhone no puede llamar a `localhost`. Vale cualquier dominio de Vercel/hosting o un túnel HTTPS.
 
+**Producción actual:** `https://hybrid.labsxz.com`
+
+**URL del webhook:** `https://hybrid.labsxz.com/api/webhooks/ingest`
+
+El `WEBHOOK_SECRET` está en tu `.env.local`; cópialo de ahí al Atajo sin compartirlo.
+
 ---
 
 ## 0. Preparación
@@ -47,7 +53,7 @@ La primera ejecución del atajo pedirá permisos. Acepta todos los tipos necesar
 Desde el ordenador:
 
 ```bash
-curl -X POST https://TU-DOMINIO/api/webhooks/ingest \
+curl -X POST https://hybrid.labsxz.com/api/webhooks/ingest \
   -H "Authorization: Bearer TU_WEBHOOK_SECRET" \
   -H "Content-Type: application/json" \
   -d '{"event":"morning_health","date":"2026-12-08","resting_hr":52,"hrv_ms":68,"sleep_hours":7.8}'
@@ -88,7 +94,7 @@ Crea un atajo nuevo llamado **Hybrid · Salud** (Shortcuts → `+` → Renombrar
 
 | Campo | Valor |
 | --- | --- |
-| URL | `https://TU-DOMINIO/api/webhooks/ingest` |
+| URL | `https://hybrid.labsxz.com/api/webhooks/ingest` |
 | Método | `POST` |
 | Encabezado 1 | `Authorization` = `Bearer TU_WEBHOOK_SECRET` |
 | Encabezado 2 | `Content-Type` = `application/json` |
@@ -156,7 +162,7 @@ El atajo solo toma muestras de FC entre **Inicio** y **Fin** del entrenamiento, 
 
 | Campo | Valor |
 | --- | --- |
-| URL | `https://TU-DOMINIO/api/webhooks/ingest` |
+| URL | `https://hybrid.labsxz.com/api/webhooks/ingest` |
 | Método | `POST` |
 | Encabezado 1 | `Authorization` = `Bearer TU_WEBHOOK_SECRET` |
 | Encabezado 2 | `Content-Type` = `application/json` |

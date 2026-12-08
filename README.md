@@ -2,6 +2,8 @@
 
 PWA mobile-first (con dashboard ampliado en escritorio) para gestionar un plan de entrenamiento híbrido **ciclismo + fuerza**, la biometría de Apple Health/Watch y el mantenimiento de la **Guerciotti Greto**. Incluye análisis automático con **DeepSeek Flash** (`reasoning_effort: low`) y fallback a **Gemini 2.5 Flash**, con salida JSON estructurada.
 
+**Producción:** https://hybrid.labsxz.com
+
 ## Vistas
 
 | Ruta | Vista | Contenido |
@@ -94,13 +96,13 @@ Protegido con `Authorization: Bearer <WEBHOOK_SECRET>`. Dos eventos:
 
 ```bash
 # Salud matinal: upsert en daily_health + análisis IA
-curl -X POST https://tu-app.vercel.app/api/webhooks/ingest \
+curl -X POST https://hybrid.labsxz.com/api/webhooks/ingest \
   -H "Authorization: Bearer $WEBHOOK_SECRET" \
   -H "Content-Type: application/json" \
   -d '{"event":"morning_health","date":"2026-12-08","resting_hr":52,"hrv_ms":68,"sleep_hours":7.8}'
 
 # Entreno: inserta el workout y suma km a la bici si es ciclismo
-curl -X POST https://tu-app.vercel.app/api/webhooks/ingest \
+curl -X POST https://hybrid.labsxz.com/api/webhooks/ingest \
   -H "Authorization: Bearer $WEBHOOK_SECRET" \
   -H "Content-Type: application/json" \
   -d '{"event":"workout","type":"cycling","date":"2026-12-08T09:30:00+01:00","duration_min":105,"distance_km":42.5,"avg_hr":146,"max_hr":162,"active_kcal":620,"terrain":"road"}'
@@ -183,7 +185,7 @@ npm run deploy    # build OpenNext + wrangler deploy
 
 4. Dominio: añade tus hostnames en `wrangler.jsonc` con `routes` y `custom_domain: true`, o desde **Cloudflare → Workers & Pages → hybrid-athlete → Settings → Domains & Routes**. La zona debe estar en tu cuenta de Cloudflare.
 
-5. Actualiza la URL de los Atajos de iOS a `https://tu-dominio` y ejecuta la migración SQL en el Supabase de producción.
+5. La app está desplegada en `https://hybrid.labsxz.com`; actualiza la URL de los Atajos de iOS a ese dominio y ejecuta la migración SQL en el Supabase de producción.
 
 > Si usas **Workers Builds** conectado al repo privado, define las variables de build (incluidas las `NEXT_PUBLIC_*`) en Cloudflare. Comando de build: `npx opennextjs-cloudflare build`; comando de deploy: `npx wrangler deploy`.
 >
